@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { ThemeProvider } from "next-themes";
 import { Analytics } from "@vercel/analytics/next";
+import { ThemeProvider } from "next-themes";
+import { Inter } from "next/font/google";
+import type { Metadata } from "next";
 import "./globals.scss";
 
 const inter = Inter({
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     description: "A note-taking app.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html lang="en">
             <head>

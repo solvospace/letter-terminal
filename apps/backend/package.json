@@ -1,9 +1,43 @@
 {
     "name": "backend",
     "private": true,
+    "type": "module",
     "scripts": {
-        "dev": "go run ./cmd/server",
-        "build": "go build -o bin/server ./cmd/server",
-        "start": "./bin/server"
+        "dev": "NODE_OPTIONS='--trace-warnings --trace-uncaught' nest start --watch --debug 127.0.0.1:9660",
+        "build": "nest build",
+        "deploy": "nest deploy",
+        "start": "nest start",
+        "start:dev": "nest start --watch",
+        "start:debug": "nest start --debug --watch",
+        "start:prod": "node dist/main",
+        "test": "vp test run",
+        "test:watch": "vp test",
+        "test:cov": "vp test run --coverage",
+        "test:debug": "vp test --inspect-brk --no-file-parallelism",
+        "test:e2e": "vp test run --config ./vitest.config.e2e.ts"
+    },
+    "dependencies": {
+        "@nestjs/common": "catalog:nestjs",
+        "@nestjs/core": "catalog:nestjs",
+        "@nestjs/platform-node": "catalog:nestjs",
+        "class-transformer": "catalog:validation",
+        "class-validator": "catalog:validation",
+        "helmet": "catalog:default",
+        "reflect-metadata": "catalog:",
+        "rxjs": "catalog:"
+    },
+    "devDependencies": {
+        "@nestjs/cli": "catalog:nestjs",
+        "@nestjs/schematics": "catalog:nestjs",
+        "@nestjs/testing": "catalog:nestjs",
+        "@types/node": "catalog:",
+        "@types/supertest": "catalog:",
+        "@vitest/coverage-v8": "catalog:vite",
+        "source-map-support": "catalog:",
+        "supertest": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:vite",
+        "vite-plus": "catalog:vite",
+        "vitest": "catalog:vite"
     }
 }

@@ -1,38 +1,24 @@
 {
     "$schema": "./node_modules/turbo/schema.json",
-    "ui": "tui",
     "concurrency": "20",
+    "ui": "stream",
     "tasks": {
         "clean": {
             "cache": false
         },
-        "build": {
-            "dependsOn": [
-                "^build"
-            ],
-            "inputs": [
-                "$TURBO_DEFAULT$",
-                ".env*"
-            ],
-            "outputs": [
-                ".next/**",
-                "!.next/cache/**",
-                "!.next/dev/**"
-            ]
-        },
-        "lint": {
-            "dependsOn": [
-                "^lint"
-            ]
-        },
-        "check-types": {
-            "dependsOn": [
-                "^check-types"
-            ]
-        },
         "dev": {
             "cache": false,
             "persistent": true
-        }
+        },
+        "build": {
+            "dependsOn": ["^build"],
+            "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "dist/**"],
+            "env": ["NODE_ENV"]
+        },
+        "start": {
+            "cache": false,
+            "persistent": true
+        },
+        "lint": {}
     }
 }

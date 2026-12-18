@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const isProduction = process.env.NODE_ENV === 'production';
+const isProduction = process.env.NODE_ENV === "production";
 
 const nextConfig: NextConfig = {
     cacheComponents: true,
@@ -8,8 +8,8 @@ const nextConfig: NextConfig = {
 
     compiler: {
         removeConsole: isProduction && {
-            exclude: ['error', 'warn', 'info']
-        }
+            exclude: ["error", "warn", "info"],
+        },
     },
 
     reactCompiler: true,
