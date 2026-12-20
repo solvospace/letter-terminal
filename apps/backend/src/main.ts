@@ -1,19 +1,25 @@
 import helmet from "helmet";
 import { AppModule } from "./app.module.js";
 import { ValidationPipe, VersioningType } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
 import { NodeAdapter, NestNodeApplication } from "@nestjs/platform-node";
-
-const localRegex = process.env.CORS_LOCAL_REGEX ? new RegExp(process.env.CORS_LOCAL_REGEX, "i") : null;
-const companyRegexOne = process.env.CORS_COMPANY_REGEX_ONE ? new RegExp(process.env.CORS_COMPANY_REGEX_ONE, "i") : null;
-const companyRegexTwo = process.env.CORS_COMPANY_REGEX_TWO ? new RegExp(process.env.CORS_COMPANY_REGEX_TWO, "i") : null;
-
-const bodyLimit = process.env.BODY_LIMIT ?? "1mb";
 
 async function bootstrap() {
     const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter(), {
         rawBody: true,
     });
+
+    const configService = app.get(ConfigService);
+    const bodyLimit = configService.get<string>("BODY_LIMIT") ?? "1mb";
+    const port = configService.get<number>("PORT") || 3000;
+    const localRegexValue = configService.get<string>("CORS_LOCAL_REGEX");
+    const companyRegexOneValue = configService.get<string>("CORS_COMPANY_REGEX_ONE");
+    const companyRegexTwoValue = configService.get<string>("CORS_COMPANY_REGEX_TWO");
+
+    const localRegex = localRegexValue ? new RegExp(localRegexValue, "i") : null;
+    const companyRegexOne = companyRegexOneValue ? new RegExp(companyRegexOneValue, "i") : null;
+    const companyRegexTwo = companyRegexTwoValue ? new RegExp(companyRegexTwoValue, "i") : null;
 
     app.useBodyParser("json", {
         limit: bodyLimit,
@@ -66,7 +72,7 @@ async function bootstrap() {
     });
 
     app.enableShutdownHooks();
-    await app.listen(Number(process.env.PORT ?? 8080), "0.0.0.0");
+    await app.listen(Number(port ?? 8081), "0.0.0.0");
 }
 
 await bootstrap();

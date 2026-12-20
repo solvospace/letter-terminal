@@ -14,15 +14,20 @@
         "test:watch": "vp test",
         "test:cov": "vp test run --coverage",
         "test:debug": "vp test --inspect-brk --no-file-parallelism",
-        "test:e2e": "vp test run --config ./vitest.config.e2e.ts"
+        "test:e2e": "vp test run --config ./vitest.config.e2e.ts",
+        "db:migrate:dev": "node --import=vite-plus/register ./scripts/migrate-dev.ts",
+        "db:migrate:prod": "node --import=vite-plus/register ./scripts/migrate-prod.ts"
     },
     "dependencies": {
         "@nestjs/common": "catalog:nestjs",
+        "@nestjs/config": "catalog:nestjs",
         "@nestjs/core": "catalog:nestjs",
         "@nestjs/platform-node": "catalog:nestjs",
         "class-transformer": "catalog:validation",
         "class-validator": "catalog:validation",
+        "drizzle-orm": "catalog:db",
         "helmet": "catalog:default",
+        "pg": "catalog:db",
         "reflect-metadata": "catalog:",
         "rxjs": "catalog:"
     },
@@ -31,8 +36,10 @@
         "@nestjs/schematics": "catalog:nestjs",
         "@nestjs/testing": "catalog:nestjs",
         "@types/node": "catalog:",
+        "@types/pg": "catalog:db",
         "@types/supertest": "catalog:",
         "@vitest/coverage-v8": "catalog:vite",
+        "drizzle-kit": "catalog:db",
         "source-map-support": "catalog:",
         "supertest": "catalog:",
         "typescript": "catalog:",

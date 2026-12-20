@@ -6,6 +6,7 @@ catalogMode: prefer
 
 allowBuilds:
     "@parcel/watcher": true
+    esbuild: true
     unrs-resolver: true
 
 overrides:
@@ -54,6 +55,12 @@ catalogs:
         "@nestjs/throttler": 6.7.1
         "@nestjs/mail": 0.0.2
         "@nestjs/authentication": 0.1.6
+
+    db:
+        drizzle-orm: 0.45.4
+        drizzle-kit: 0.31.11
+        pg: 8.23.1
+        "@types/pg": 8.23.1
 
     vite:
         vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
