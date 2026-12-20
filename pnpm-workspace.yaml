@@ -22,9 +22,9 @@ overrides:
 
 catalogs:
     default:
-        "turbo": 2.11.13
+        "turbo": 2.11.17
         "typescript": 6.0.3
-        "next": 16.4.6
+        "next": 16.5.1
         "sass": 1.108.2
         "@tailwindcss/postcss": 4.3.5
         "@types/node": 24.1.0
@@ -78,3 +78,14 @@ catalogs:
 
     types:
         "@commitlint/types": 21.3.0
+
+minimumReleaseAgeExclude:
+    - "@next/*"
+    - "@turbo/*"
+    - "next"
+    - "turbo"
+    - "vite"
+    - vite-plus
+    - "@voidzero-dev/*"
+    - vitest
+    - "@vitest/*"
