@@ -8,6 +8,7 @@
     },
     "dependencies": {
         "@vercel/analytics": "catalog:",
+        "@vercel/config": "catalog:",
         "next": "catalog:",
         "next-themes": "catalog:",
         "react": "catalog:",
