@@ -6,6 +6,6 @@ import type { VercelConfig } from "@vercel/config/v1";
 export const config: VercelConfig = {
     framework: "nextjs",
     installCommand: "cd ../.. && pnpm install --frozen-lockfile",
-    buildCommand: "cd ../.. && turbo run build --filter={/apps/frontend}...",
+    buildCommand: "cd ../.. && turbo run build --filter={apps/frontend}...",
     outputDirectory: ".next",
 };
