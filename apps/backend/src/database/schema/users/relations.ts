@@ -1,4 +1,8 @@
 import { projectInvitationTable, projectMemberTable, projectTable } from "../projects/schema.js";
+import { taskAttachmentTable } from "../tasks/attachments/schema.js";
+import { commentTable } from "../tasks/comments/schema.js";
+import { taskHistoryTable } from "../tasks/history/schema.js";
+import { labelTable } from "../tasks/labels/schema.js";
 import { taskMemberTable } from "../tasks/members/schema.js";
 import { taskTable } from "../tasks/schema.js";
 import { viewTable } from "../views/schema.js";
@@ -49,6 +53,16 @@ export const userRelations = relations(userTable, ({ many, one }) => ({
     }),
 
     taskMembers: many(taskMemberTable),
+    labels: many(labelTable, {
+        relationName: "label_creator",
+    }),
+    comments: many(commentTable, {
+        relationName: "comment_author",
+    }),
+    taskAttachments: many(taskAttachmentTable, {
+        relationName: "task_attachment_uploader",
+    }),
+    taskHistory: many(taskHistoryTable),
 }));
 
 export const twoFactorAuthRelations = relations(twoFactorAuthTable, ({ one }) => ({
