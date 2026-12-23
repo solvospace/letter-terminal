@@ -1,4 +1,4 @@
-import { workspaceTable } from "../workspaces/schema.js";
+import { workspaceInvitationTable, workspaceMemberTable, workspaceTable } from "../workspaces/schema.js";
 import {
     userTable,
     refreshTokenTable,
@@ -15,7 +15,16 @@ export const userRelations = relations(userTable, ({ many, one }) => ({
     authAccounts: many(authAccountTable),
     twoFactorAuth: one(twoFactorAuthTable),
     recoveryCodes: many(recoveryCodeTable),
-    workspacesCreated: many(workspaceTable),
+
+    workspacesCreated: many(workspaceTable, {
+        relationName: "workspace_creator",
+    }),
+
+    workspaceMemberships: many(workspaceMemberTable),
+
+    workspaceInvitationsSent: many(workspaceInvitationTable, {
+        relationName: "workspace_inviter",
+    }),
 }));
 
 export const twoFactorAuthRelations = relations(twoFactorAuthTable, ({ one }) => ({
