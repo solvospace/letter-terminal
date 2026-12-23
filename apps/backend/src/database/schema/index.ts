@@ -1,1 +1,1 @@
-export * from "./organization/index.js";
+export * from "./workspaces/index.js";

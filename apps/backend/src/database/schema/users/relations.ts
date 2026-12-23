@@ -1,0 +1,54 @@
+import { workspaceTable } from "../workspaces/schema.js";
+import {
+    userTable,
+    refreshTokenTable,
+    resetCodeTable,
+    authAccountTable,
+    recoveryCodeTable,
+    twoFactorAuthTable,
+} from "./schema.js";
+import { relations } from "drizzle-orm";
+
+export const userRelations = relations(userTable, ({ many, one }) => ({
+    refreshTokens: many(refreshTokenTable),
+    resetCodes: many(resetCodeTable),
+    authAccounts: many(authAccountTable),
+    twoFactorAuth: one(twoFactorAuthTable),
+    recoveryCodes: many(recoveryCodeTable),
+    workspacesCreated: many(workspaceTable),
+}));
+
+export const twoFactorAuthRelations = relations(twoFactorAuthTable, ({ one }) => ({
+    user: one(userTable, {
+        fields: [twoFactorAuthTable.userId],
+        references: [userTable.id],
+    }),
+}));
+
+export const recoveryCodeRelations = relations(recoveryCodeTable, ({ one }) => ({
+    user: one(userTable, {
+        fields: [recoveryCodeTable.userId],
+        references: [userTable.id],
+    }),
+}));
+
+export const authAccountRelations = relations(authAccountTable, ({ one }) => ({
+    user: one(userTable, {
+        fields: [authAccountTable.userId],
+        references: [userTable.id],
+    }),
+}));
+
+export const refreshTokenRelations = relations(refreshTokenTable, ({ one }) => ({
+    user: one(userTable, {
+        fields: [refreshTokenTable.userId],
+        references: [userTable.id],
+    }),
+}));
+
+export const resetCodeRelations = relations(resetCodeTable, ({ one }) => ({
+    user: one(userTable, {
+        fields: [resetCodeTable.userId],
+        references: [userTable.id],
+    }),
+}));

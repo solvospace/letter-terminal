@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const isProduction = process.env.NODE_ENV === "production";
 
 const nextConfig: NextConfig = {
+    agentRules: false,
+    experimental: {
+        agentUpgrade: false,
+    },
     cacheComponents: true,
     partialPrefetching: true,
 
@@ -18,6 +22,8 @@ const nextConfig: NextConfig = {
     devIndicators: false,
     productionBrowserSourceMaps: false,
     reactStrictMode: false,
+
+    images: {},
 };
 
 export default nextConfig;
