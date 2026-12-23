@@ -1,4 +1,6 @@
+import { panelTable } from "../panels/schema.js";
 import { userTable } from "../users/schema.js";
+import { viewTable } from "../views/schema.js";
 import { workspaceTable } from "../workspaces/schema.js";
 import { projectTable, projectMemberTable, projectInvitationTable } from "./schema.js";
 import { relations } from "drizzle-orm";
@@ -18,6 +20,9 @@ export const projectRelations = relations(projectTable, ({ one, many }) => ({
     members: many(projectMemberTable),
 
     invitations: many(projectInvitationTable),
+
+    views: many(viewTable),
+    panels: many(panelTable),
 }));
 
 export const projectMemberRelations = relations(projectMemberTable, ({ one }) => ({
