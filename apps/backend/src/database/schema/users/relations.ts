@@ -1,3 +1,4 @@
+import { projectInvitationTable, projectMemberTable, projectTable } from "../projects/schema.js";
 import { workspaceInvitationTable, workspaceMemberTable, workspaceTable } from "../workspaces/schema.js";
 import {
     userTable,
@@ -16,14 +17,24 @@ export const userRelations = relations(userTable, ({ many, one }) => ({
     twoFactorAuth: one(twoFactorAuthTable),
     recoveryCodes: many(recoveryCodeTable),
 
-    workspacesCreated: many(workspaceTable, {
+    workspaces: many(workspaceTable, {
         relationName: "workspace_creator",
     }),
 
-    workspaceMemberships: many(workspaceMemberTable),
+    workspaceMembers: many(workspaceMemberTable),
 
-    workspaceInvitationsSent: many(workspaceInvitationTable, {
+    workspaceInvitations: many(workspaceInvitationTable, {
         relationName: "workspace_inviter",
+    }),
+
+    projects: many(projectTable, {
+        relationName: "project_creator",
+    }),
+
+    projectMembers: many(projectMemberTable),
+
+    projectInvitations: many(projectInvitationTable, {
+        relationName: "project_inviter",
     }),
 }));
 

@@ -1,3 +1,4 @@
+import { projectInvitationTable, projectTable } from "../projects/schema.js";
 import { userTable } from "../users/schema.js";
 import { workspaceTable, workspaceMemberTable, workspaceInvitationTable } from "./schema.js";
 import { relations } from "drizzle-orm";
@@ -10,8 +11,9 @@ export const workspaceRelations = relations(workspaceTable, ({ one, many }) => (
     }),
 
     members: many(workspaceMemberTable),
-
     invitations: many(workspaceInvitationTable),
+    projects: many(projectTable),
+    projectInvitations: many(projectInvitationTable),
 }));
 
 export const workspaceMemberRelations = relations(workspaceMemberTable, ({ one }) => ({
