@@ -1,4 +1,5 @@
 import { panelTable } from "../panels/schema.js";
+import { taskTable } from "../tasks/schema.js";
 import { userTable } from "../users/schema.js";
 import { viewTable } from "../views/schema.js";
 import { workspaceTable } from "../workspaces/schema.js";
@@ -23,6 +24,7 @@ export const projectRelations = relations(projectTable, ({ one, many }) => ({
 
     views: many(viewTable),
     panels: many(panelTable),
+    tasks: many(taskTable),
 }));
 
 export const projectMemberRelations = relations(projectMemberTable, ({ one }) => ({

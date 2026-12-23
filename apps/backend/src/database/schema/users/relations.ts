@@ -1,4 +1,5 @@
 import { projectInvitationTable, projectMemberTable, projectTable } from "../projects/schema.js";
+import { taskTable } from "../tasks/schema.js";
 import { viewTable } from "../views/schema.js";
 import { workspaceInvitationTable, workspaceMemberTable, workspaceTable } from "../workspaces/schema.js";
 import {
@@ -40,6 +41,10 @@ export const userRelations = relations(userTable, ({ many, one }) => ({
 
     views: many(viewTable, {
         relationName: "view_creator",
+    }),
+
+    tasks: many(taskTable, {
+        relationName: "task_creator",
     }),
 }));
 
