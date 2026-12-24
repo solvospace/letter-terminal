@@ -2,6 +2,9 @@ import { sql } from "drizzle-orm";
 import { pgSchema, uuid, varchar, timestamp, uniqueIndex, index } from "drizzle-orm/pg-core";
 export const authSchema = pgSchema("auth");
 
+const verificationCodeAge = Number(process.env.VERIFICATION_CODE_AGE);
+const resetCodeAge = Number(process.env.RESET_CODE_AGE);
+
 export const userTable = authSchema.table(
     "users",
     {
@@ -25,7 +28,7 @@ export const userTable = authSchema.table(
         verificationCodeExpiresAt: timestamp("verification_code_expires_at", {
             precision: 6,
             withTimezone: true,
-        }).default(sql`now() + make_interval(mins => ${Number(process.env.VERIFICATION_CODE_AGE)})`),
+        }).default(sql.raw(`now() + make_interval(mins => ${verificationCodeAge})`)),
 
         createdAt: timestamp("created_at", {
             precision: 6,
@@ -205,7 +208,7 @@ export const resetCodeTable = authSchema.table(
             withTimezone: true,
         })
             .notNull()
-            .default(sql`now() + make_interval(mins => ${Number(process.env.RESET_CODE_AGE)})`),
+            .default(sql.raw(`now() + make_interval(mins => ${resetCodeAge})`)),
 
         usedAt: timestamp("used_at", {
             precision: 6,
