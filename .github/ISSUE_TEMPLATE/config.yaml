@@ -1,0 +1,10 @@
+blank_issues_enabled: false
+
+contact_links:
+    - name: 💬 Ask a Question or Start a Discussion
+      url: https://github.com/solvospace/letter-terminal/discussions/new/choose
+      about: Have a question, idea, or topic to discuss? Start a discussion with the community.
+
+    - name: 📧 Help and Support
+      url: https://www.letterterminal.com/contact.txt
+      about: Need help or facing an issue? Contact us by email for support.
