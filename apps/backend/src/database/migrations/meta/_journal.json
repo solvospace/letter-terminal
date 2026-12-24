@@ -1,0 +1,27 @@
+{
+    "version": "7",
+    "dialect": "postgresql",
+    "entries": [
+        {
+            "idx": 0,
+            "version": "7",
+            "when": 1798126809183,
+            "tag": "0000_mean_deadpool",
+            "breakpoints": true
+        },
+        {
+            "idx": 1,
+            "version": "7",
+            "when": 1798126911448,
+            "tag": "0001_curved_karnak",
+            "breakpoints": true
+        },
+        {
+            "idx": 2,
+            "version": "7",
+            "when": 1798129333179,
+            "tag": "0002_puzzling_firedrake",
+            "breakpoints": true
+        }
+    ]
+}

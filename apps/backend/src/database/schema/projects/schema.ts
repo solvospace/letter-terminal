@@ -53,7 +53,6 @@ export const projectTable = pgTable(
     (table) => [
         index("projects_workspace_id_idx").on(table.workspaceId),
         index("projects_created_by_idx").on(table.createdBy),
-        index("project_members_workspace_id_idx").on(table.workspaceId),
         uniqueIndex("projects_workspace_id_id_unique").on(table.workspaceId, table.id),
     ],
 );
