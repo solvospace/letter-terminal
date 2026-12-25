@@ -3,7 +3,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "next-themes";
 import { Inter } from "next/font/google";
 import type { Metadata } from "next";
-import "./globals.scss";
+import "./globals.css";
+import "./../styles/main.scss";
 
 const inter = Inter({
     weight: ["400", "500", "600", "700", "800", "900"],
