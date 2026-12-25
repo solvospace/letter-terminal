@@ -17,7 +17,9 @@
         "typecheck": "tsc --noEmit",
         "prepare": "vp config"
     },
-    "dependencies": {},
+    "dependencies": {
+        "@letter-terminal/config": "workspace:*"
+    },
     "devDependencies": {
         "@commitlint/cli": "catalog:lint",
         "@commitlint/config-conventional": "catalog:lint",

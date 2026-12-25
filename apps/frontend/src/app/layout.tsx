@@ -1,3 +1,4 @@
+import appConfig from "@letter-terminal/config/app.config";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "next-themes";
 import { Inter } from "next/font/google";
@@ -11,8 +12,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-    title: "Letter Terminal",
-    description: "A note-taking app.",
+    title: `${appConfig.name}: ${appConfig.description}`,
+    description: appConfig.description,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -21,7 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <head>
                 <meta
                     name="apple-mobile-web-app-title"
-                    content="Letter Terminal"
+                    content={appConfig.name}
                 />
             </head>
 
