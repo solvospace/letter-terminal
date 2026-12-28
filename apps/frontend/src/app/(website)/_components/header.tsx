@@ -3,6 +3,7 @@
 import appConfig from "@letter-terminal/config/app.config";
 import Link from "next/link";
 import { buttonVariants } from "@/components/shared/ui/button";
+import { Spinner } from "@/components/shared/ui/spinner";
 import { letterTerminalClient } from "@/lib/api-client";
 import { letterTerminalEndpoints } from "@/lib/endpoints";
 import { useEffect, useState } from "react";
@@ -10,6 +11,7 @@ import { FaGithub } from "react-icons/fa";
 
 export default function Header() {
     const [stars, setStars] = useState<string>("");
+    const [fetchingRepoStars, setFetchingRepoStars] = useState<boolean>(true);
 
     useEffect(() => {
         void fetchRepoStars();
@@ -25,6 +27,8 @@ export default function Header() {
             setStars(count);
         } catch (error) {
             console.error(error instanceof Error ? error.message : JSON.stringify(error));
+        } finally {
+            setFetchingRepoStars(false);
         }
     }
 
@@ -37,7 +41,7 @@ export default function Header() {
 
             <div className="flex items-center gap-4 sm:ml-0">
                 <Link
-                    className="flex items-center gap-2"
+                    className="flex items-center gap-1"
                     aria-label="View the repository on GitHub"
                     href={appConfig.social.github}
                     rel="noopener noreferrer"
@@ -45,7 +49,9 @@ export default function Header() {
                     title="View the repository on GitHub"
                 >
                     <FaGithub size={18} />
-                    <div className="text-[13px]">{stars}</div>
+                    <div className="text-[13px] text-center min-w-[16px] m-auto">
+                        {fetchingRepoStars ? <Spinner /> : stars}
+                    </div>
                 </Link>
 
                 <Link
