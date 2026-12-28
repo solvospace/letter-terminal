@@ -18,6 +18,7 @@ async function bootstrap() {
     const localRegexValue = configService.get<string>("CORS_LOCAL_REGEX");
     const companyRegexOneValue = configService.get<string>("CORS_COMPANY_REGEX_ONE");
     const companyRegexTwoValue = configService.get<string>("CORS_COMPANY_REGEX_TWO");
+    const allowedOrigins = configService.get<string>("ORIGINS");
 
     const localRegex = localRegexValue ? new RegExp(localRegexValue, "i") : null;
     const companyRegexOne = companyRegexOneValue ? new RegExp(companyRegexOneValue, "i") : null;
@@ -49,7 +50,12 @@ async function bootstrap() {
                 return callback(null, true);
             }
 
-            if (localRegex?.test(origin) || companyRegexOne?.test(origin) || companyRegexTwo?.test(origin)) {
+            if (
+                localRegex?.test(origin) ||
+                companyRegexOne?.test(origin) ||
+                companyRegexTwo?.test(origin) ||
+                allowedOrigins?.includes(origin)
+            ) {
                 return callback(null, true);
             }
 
