@@ -2,9 +2,32 @@
 
 import appConfig from "@letter-terminal/config/app.config";
 import Link from "next/link";
-import { LuGithub } from "react-icons/lu";
+import { buttonVariants } from "@/components/shared/ui/button";
+import { letterTerminalClient } from "@/lib/api-client";
+import { letterTerminalEndpoints } from "@/lib/endpoints";
+import { useEffect, useState } from "react";
+import { FaGithub } from "react-icons/fa";
 
 export default function Header() {
+    const [stars, setStars] = useState<string>("");
+
+    useEffect(() => {
+        void fetchRepoStars();
+    }, []);
+
+    async function fetchRepoStars() {
+        try {
+            const response = await letterTerminalClient.get(letterTerminalEndpoints.github.repoStars);
+            const count = new Intl.NumberFormat("en-US", {
+                notation: "compact",
+                maximumFractionDigits: 1,
+            }).format(response.data.data.count);
+            setStars(count);
+        } catch (error) {
+            console.error(error instanceof Error ? error.message : JSON.stringify(error));
+        }
+    }
+
     return (
         <nav
             className={`bg-opacity-5 sticky top-0 z-50 mx-auto flex h-[50px] w-full items-center justify-between
@@ -12,15 +35,24 @@ export default function Header() {
         >
             <div className="flex items-center font-semibold">Letter Terminal</div>
 
-            <div className="flex gap-3 sm:ml-0">
+            <div className="flex items-center gap-4 sm:ml-0">
                 <Link
+                    className="flex items-center gap-2"
                     aria-label="View the repository on GitHub"
                     href={appConfig.social.github}
                     rel="noopener noreferrer"
                     target="_blank"
                     title="View the repository on GitHub"
                 >
-                    <LuGithub className="size-5" />
+                    <FaGithub size={18} />
+                    <div className="text-[13px]">{stars}</div>
+                </Link>
+
+                <Link
+                    href={"/"}
+                    className={buttonVariants({ variant: "default", size: "xs" })}
+                >
+                    Sign in
                 </Link>
             </div>
         </nav>

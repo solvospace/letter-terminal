@@ -11,6 +11,7 @@
         "@letter-terminal/config": "workspace:*",
         "@vercel/analytics": "catalog:",
         "@vercel/config": "catalog:",
+        "axios": "catalog:",
         "class-variance-authority": "catalog:",
         "clsx": "catalog:",
         "cn": "catalog:",

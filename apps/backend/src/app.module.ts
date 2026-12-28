@@ -1,4 +1,6 @@
 import DatabaseModule from "./database/database.module.js";
+import AuthenticationModule from "./modules/auth/auth.module.js";
+import GithubModule from "./modules/github/github.module.js";
 import { AppController } from "./app.controller.js";
 import { AppService } from "./app.service.js";
 import { Module } from "@nestjs/common";
@@ -12,7 +14,9 @@ const environment = process.env.NODE_ENV || "development";
             envFilePath: [`.env.${environment}`, ".env"],
             isGlobal: true,
         }),
+        GithubModule,
         DatabaseModule,
+        AuthenticationModule,
     ],
     controllers: [AppController],
     providers: [AppService],

@@ -55,6 +55,7 @@ catalogs:
         shadcn: ^4.24.1
         tw-animate-css: ^1.5.0
         react-icons: ^5.7.0
+        axios: ^1.23.0
 
     nestjs:
         "@nestjs/core": 12.6.3
@@ -65,8 +66,8 @@ catalogs:
         "@nestjs/config": 12.1.1
         "@nestjs/schematics": 12.0.12
         "@nestjs/throttler": 6.7.1
-        "@nestjs/mail": 0.0.2
-        "@nestjs/authentication": 0.1.6
+        "@nestjs/mail": 0.0.2,
+        "@nestjs/authentication": 1.1.0
 
     db:
         drizzle-orm: 0.45.4

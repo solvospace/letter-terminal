@@ -1,5 +1,7 @@
 import helmet from "helmet";
 import { AppModule } from "./app.module.js";
+import { HttpExceptionFilter } from "./common/filters/http-exception.filter.js";
+import { ResponseInterceptor } from "./common/interceptors/response.interceptor.js";
 import { ValidationPipe, VersioningType } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
@@ -55,6 +57,9 @@ async function bootstrap() {
         },
         credentials: true,
     });
+
+    app.useGlobalFilters(new HttpExceptionFilter());
+    app.useGlobalInterceptors(new ResponseInterceptor());
 
     app.useGlobalPipes(
         new ValidationPipe({

@@ -19,6 +19,7 @@
         "db:migrate:prod": "node --import=vite-plus/register ./scripts/migrate-prod.ts"
     },
     "dependencies": {
+        "@nestjs/authentication": "catalog:nestjs",
         "@nestjs/common": "catalog:nestjs",
         "@nestjs/config": "catalog:nestjs",
         "@nestjs/core": "catalog:nestjs",
