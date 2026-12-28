@@ -4,11 +4,8 @@ const appConfig = {
     description: "An open-source workplace collaboration platform.",
 
     links: {
-        website: "https://www.letterterminal.com/",
-        app: "https://app.letterterminal.com/",
-    },
-
-    social: {
+        website: new URL("https://www.letterterminal.com"),
+        app: new URL("https://app.letterterminal.com"),
         github: new URL("https://github.com/solvospace/letter-terminal"),
     },
 
@@ -17,6 +14,8 @@ const appConfig = {
         links: {
             website: new URL("https://solvospace.com"),
             github: new URL("https://github.com/solvospace"),
+            linkedin: new URL("https://www.linkedin.com/company/solvospace"),
+            x: new URL("https://x.com/solvospace"),
         },
     },
 };

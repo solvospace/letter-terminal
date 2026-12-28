@@ -43,7 +43,7 @@ export default function Header() {
                 <Link
                     className="flex items-center gap-1"
                     aria-label="View the repository on GitHub"
-                    href={appConfig.social.github}
+                    href={appConfig.links.github}
                     rel="noopener noreferrer"
                     target="_blank"
                     title="View the repository on GitHub"
