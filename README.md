@@ -1,11 +1,11 @@
-<div align="center">
-    <h1>Letter Terminal</h1>
-    <div>Write. Organize. Build.</div>
-    <div>
-        Visit the app at
-        <a href="https://www.letterterminal.com/">Letter Terminal</a>
-    </div>
-</div>
+<p align="center">
+    <h1 align="center">Letter Terminal</h1>
+    <div align="center"><b>Open-source workplace collaboration framework</b></div>
+    <p align="center">
+        <a href="https://www.letterterminal.com/"><b>Website</b></a>
+    </p>
+</p>
+<hr>
 
 </br>
 

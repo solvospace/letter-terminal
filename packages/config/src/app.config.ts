@@ -1,7 +1,7 @@
 const appConfig = {
     name: "Letter Terminal",
-    tagline: "An open-source workplace collaboration platform.",
-    description: "An open-source workplace collaboration platform.",
+    tagline: "An open-source workplace collaboration framework.",
+    description: "An open-source workplace collaboration framework.",
 
     links: {
         website: new URL("https://www.letterterminal.com"),
