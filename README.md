@@ -1,19 +1,25 @@
-<p align="center">
-    <div align="center">
+<div align="center">
     <a href="https://www.letterterminal.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://www.letterterminal.com/images/white-logo.svg">
-      <img alt="Letter Terminal Logo" src="https://www.letterterminal.com/images/black-logo.svg" height="128">
-    </picture>
+        <picture>
+            <source
+                media="(prefers-color-scheme: dark)"
+                srcset="./apps/frontend/public/images/white-logo.svg"
+            />
+            <img
+                alt="Letter Terminal Logo"
+                src="./apps/frontend/public/images/black-logo.svg"
+                height="128"
+            />
+        </picture>
     </a>
     <h1>Letter Terminal</h1>
-    </div>
-    <div align="center"><b>Open-source workplace collaboration framework</b></div>
-    <p align="center">
-        <a href="https://www.letterterminal.com/"><b>Website</b></a>
+    <strong>Open-source workplace collaboration framework</strong>
+    <p>
+        <a href="https://www.letterterminal.com/"><strong>Website</strong></a>
     </p>
-</p>
-<hr>
+</div>
+
+<hr />
 
 </br>
 
