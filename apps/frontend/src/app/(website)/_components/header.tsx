@@ -1,6 +1,7 @@
 "use client";
 
 import appConfig from "@letter-terminal/config/app.config";
+import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants } from "@/components/shared/ui/button";
 import { Spinner } from "@/components/shared/ui/spinner";
@@ -37,7 +38,15 @@ export default function Header() {
             className={`bg-opacity-5 sticky top-0 z-50 mx-auto flex h-[50px] w-full items-center justify-between
                 border-b border-[var(--border)] backdrop-blur-xl backdrop-filter gap-2 px-5`}
         >
-            <div className="flex items-center font-semibold">Letter Terminal</div>
+            <div className="flex items-center font-semibold gap-2">
+                <Image
+                    src="/images/black-logo.svg"
+                    alt="logo"
+                    width={22}
+                    height={22}
+                />
+                Letter Terminal
+            </div>
 
             <div className="flex items-center gap-4 sm:ml-0">
                 <Link
