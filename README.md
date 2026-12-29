@@ -1,5 +1,13 @@
 <p align="center">
-    <h1 align="center">Letter Terminal</h1>
+    <div align="center">
+    <a href="https://www.letterterminal.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://www.letterterminal.com/images/white-logo.svg">
+      <img alt="Letter Terminal Logo" src="https://www.letterterminal.com/images/black-logo.svg" height="128">
+    </picture>
+    </a>
+    <h1>Letter Terminal</h1>
+    </div>
     <div align="center"><b>Open-source workplace collaboration framework</b></div>
     <p align="center">
         <a href="https://www.letterterminal.com/"><b>Website</b></a>
