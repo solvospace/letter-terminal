@@ -1,7 +1,7 @@
 import helmet from "helmet";
 import { AppModule } from "./app.module.js";
-import { HttpExceptionFilter } from "./common/filters/http-exception.filter.js";
-import { ResponseInterceptor } from "./common/interceptors/response.interceptor.js";
+import { HttpExceptionFilter } from "./shared/filters/http-exception.filter.js";
+import { ResponseInterceptor } from "./shared/interceptors/response.interceptor.js";
 import { ValidationPipe, VersioningType } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NestFactory } from "@nestjs/core";
