@@ -3,11 +3,11 @@
         <picture>
             <source
                 media="(prefers-color-scheme: dark)"
-                srcset="./apps/frontend/public/images/white-logo.svg"
+                srcset="./apps/web/public/images/white-logo.svg"
             />
             <img
                 alt="Letter Terminal Logo"
-                src="./apps/frontend/public/images/black-logo.svg"
+                src="./apps/web/public/images/black-logo.svg"
                 height="128"
             />
         </picture>

@@ -1,5 +1,5 @@
 {
-    "name": "frontend",
+    "name": "web",
     "private": true,
     "scripts": {
         "dev": "next dev --inspect=9220 --port 4000",
