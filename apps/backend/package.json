@@ -23,14 +23,17 @@
         "@nestjs/common": "catalog:nestjs",
         "@nestjs/config": "catalog:nestjs",
         "@nestjs/core": "catalog:nestjs",
+        "@nestjs/mail": "catalog:nestjs",
         "@nestjs/platform-node": "catalog:nestjs",
+        "@nestjs/throttler": "catalog:nestjs",
         "class-transformer": "catalog:validation",
         "class-validator": "catalog:validation",
         "drizzle-orm": "catalog:db",
         "helmet": "catalog:default",
         "pg": "catalog:db",
         "reflect-metadata": "catalog:",
-        "rxjs": "catalog:"
+        "rxjs": "catalog:",
+        "zod": "catalog:"
     },
     "devDependencies": {
         "@nestjs/cli": "catalog:nestjs",

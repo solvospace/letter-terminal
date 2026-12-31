@@ -1,11 +1,9 @@
-import AuthController from "./users.controller.js";
-import AuthenticationService from "./users.service.js";
-import { PasswordHasher } from "@nestjs/authentication";
+import UsersController from "./users.controller.js";
+import UsersService from "./users.service.js";
 import { Module } from "@nestjs/common";
 
 @Module({
-    controllers: [AuthController],
-    providers: [PasswordHasher, AuthenticationService],
-    exports: [AuthenticationService],
+    controllers: [UsersController],
+    providers: [UsersService],
 })
-export default class AuthenticationModule {}
+export default class UsersModule {}

@@ -11,7 +11,7 @@ export default class DatabaseService {
 
     constructor(private configService: ConfigService) {
         this.pool = new Pool({
-            connectionString: configService.get<string>("DATABASE_URL"),
+            connectionString: this.configService.get<string>("database.url"),
         });
 
         this.query = drizzle(this.pool, { schema });

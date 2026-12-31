@@ -1,7 +1,6 @@
-import { Injectable, Logger } from "@nestjs/common";
+import { Injectable } from "@nestjs/common";
 
 @Injectable()
-export default class AuthenticationService {
-    private readonly logger = new Logger(AuthenticationService.name);
+export default class UsersService {
     constructor() {}
 }
