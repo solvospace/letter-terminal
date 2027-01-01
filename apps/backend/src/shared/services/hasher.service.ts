@@ -5,11 +5,11 @@ import { Injectable } from "@nestjs/common";
 export default class HasherService {
     constructor(private readonly passwordHasher: PasswordHasher) {}
 
-    async hash(password: string) {
+    public async hash(password: string) {
         return this.passwordHasher.hash(password);
     }
 
-    async verify(password: string, storedHash: string | undefined) {
+    public async verify(password: string, storedHash: string | undefined) {
         return this.passwordHasher.verify(password, storedHash);
     }
 }

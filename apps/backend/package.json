@@ -29,6 +29,7 @@
         "class-transformer": "catalog:validation",
         "class-validator": "catalog:validation",
         "drizzle-orm": "catalog:db",
+        "hcaptcha": "catalog:",
         "helmet": "catalog:default",
         "pg": "catalog:db",
         "reflect-metadata": "catalog:",

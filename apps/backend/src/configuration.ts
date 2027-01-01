@@ -18,8 +18,6 @@ export default () => ({
         cookieRtAge: process.env.COOKIE_RT_AGE,
         accessTokenExpiresIn: process.env.ACCESS_TOKEN_EXPIRES_IN,
         refreshTokenExpiresIn: process.env.REFRESH_TOKEN_EXPIRES_IN,
-        cptAge: process.env.CPT_AGE,
-        cptPurpose: process.env.CPT_PURPOSE,
     },
 
     verification: {
@@ -42,5 +40,9 @@ export default () => ({
 
     database: {
         url: process.env.DATABASE_URL,
+    },
+
+    security: {
+        captchaSecretKey: process.env.CAPTCHA_SECRET_KEY,
     },
 });

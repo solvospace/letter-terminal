@@ -232,6 +232,9 @@ catalogs:
     eslint-config-next:
       specifier: 16.3.4
       version: 16.3.4
+    hcaptcha:
+      specifier: ^0.2.0
+      version: 0.2.0
     helmet:
       specifier: 8.3.0
       version: 8.3.0
@@ -419,6 +422,9 @@ importers:
       drizzle-orm:
         specifier: catalog:db
         version: 0.45.4(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(pg@8.23.1)
+      hcaptcha:
+        specifier: 'catalog:'
+        version: 0.2.0
       helmet:
         specifier: catalog:default
         version: 8.3.0
@@ -4415,6 +4421,9 @@ packages:
   hasown@2.0.4:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
+
+  hcaptcha@0.2.0:
+    resolution: {integrity: sha512-x25z3RoEa9oqfyuQsgk2olc+LCNVDAJaGKUP1qFhpAybB6qjqOf4qB2y1E3LJpXDvM229JWEywc6iWnzWvGjNw==}
 
   helmet@8.3.0:
     resolution: {integrity: sha512-Qgpiaws3Sm30Av8Eah6sjMCZZwjlBu+E68rhpCWBshY1lb09HtLwj5GviX0OyQIn+ulUS0iX0AxN5n3tLZzz1w==}
@@ -9556,6 +9565,8 @@ snapshots:
   hasown@2.0.4:
     dependencies:
       function-bind: 1.1.2
+
+  hcaptcha@0.2.0: {}
 
   helmet@8.3.0: {}
 

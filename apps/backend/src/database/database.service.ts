@@ -7,7 +7,7 @@ import * as schema from "./schema/index.js";
 @Injectable()
 export default class DatabaseService {
     private readonly pool: Pool;
-    private readonly query: NodePgDatabase<typeof schema>;
+    public readonly query: NodePgDatabase<typeof schema>;
 
     constructor(private configService: ConfigService) {
         this.pool = new Pool({
