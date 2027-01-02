@@ -1,9 +1,10 @@
 import { sql } from "drizzle-orm";
-import { pgSchema, uuid, varchar, timestamp, uniqueIndex, index } from "drizzle-orm/pg-core";
+import { pgSchema, uuid, varchar, timestamp, uniqueIndex, index, pgEnum } from "drizzle-orm/pg-core";
 export const authSchema = pgSchema("auth");
 
 const verificationCodeAge = Number(process.env.VERIFICATION_CODE_AGE);
 const resetCodeAge = Number(process.env.RESET_CODE_AGE);
+export const authTokenTypeEnum = pgEnum("auth_token_type", ["access", "refresh"]);
 
 export const userTable = authSchema.table(
     "users",
@@ -153,14 +154,16 @@ export const recoveryCodeTable = authSchema.table(
     (table) => [index("recovery_codes_user_id_idx").on(table.userId)],
 );
 
-export const refreshTokenTable = authSchema.table(
-    "refresh_tokens",
+export const tokenTable = authSchema.table(
+    "tokens",
     {
         id: uuid("id")
             .primaryKey()
             .default(sql`uuidv7()`),
 
         tokenHash: varchar("token_hash", { length: 64 }).notNull().unique(),
+
+        type: authTokenTypeEnum("type").notNull(),
 
         userId: uuid("user_id")
             .notNull()
@@ -185,7 +188,7 @@ export const refreshTokenTable = authSchema.table(
             .notNull()
             .defaultNow(),
     },
-    (table) => [index("refresh_tokens_user_id_idx").on(table.userId)],
+    (table) => [index("tokens_user_id_idx").on(table.userId)],
 );
 
 export const resetCodeTable = authSchema.table(

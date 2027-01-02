@@ -13,11 +13,8 @@ export const envSchema = z.object({
     CORS_LOCAL_REGEX: z.string().min(1),
     ORIGINS: z.string().min(1),
 
-    COOKIE_AT_AGE: z.coerce.number().int().positive(),
-    COOKIE_RT_AGE: z.coerce.number().int().positive(),
-
-    ACCESS_TOKEN_EXPIRES_IN: z.string().min(1),
-    REFRESH_TOKEN_EXPIRES_IN: z.string().min(1),
+    AT_AGE: z.coerce.number().int().positive(),
+    RT_AGE: z.coerce.number().int().positive(),
 
     VERIFICATION_CODE_AGE: z.coerce.number().int().positive(),
     RESET_CODE_AGE: z.coerce.number().int().positive(),

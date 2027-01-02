@@ -1,7 +1,7 @@
 import HasherService from "../services/hasher.service.js";
 import DatabaseService from "@/database/database.service.js";
 import { AppRequest } from "../types/app-request.type.js";
-import { refreshTokenTable } from "@/database/schema/index.js";
+import { tokenTable } from "@/database/schema/index.js";
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common";
 import { eq } from "drizzle-orm";
 
@@ -28,8 +28,8 @@ export class TokenVerification implements CanActivate {
         try {
             const [tokenEntry] = await this.db.query
                 .select()
-                .from(refreshTokenTable)
-                .where(eq(refreshTokenTable.tokenHash, refreshToken));
+                .from(tokenTable)
+                .where(eq(tokenTable.tokenHash, refreshToken));
 
             if (!tokenEntry) {
                 throw new UnauthorizedException(sessionExpiredMessage);

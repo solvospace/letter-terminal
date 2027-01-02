@@ -9,7 +9,7 @@ import { viewTable } from "../views/schema.js";
 import { workspaceInvitationTable, workspaceMemberTable, workspaceTable } from "../workspaces/schema.js";
 import {
     userTable,
-    refreshTokenTable,
+    tokenTable,
     resetCodeTable,
     authAccountTable,
     recoveryCodeTable,
@@ -18,7 +18,7 @@ import {
 import { relations } from "drizzle-orm";
 
 export const userRelations = relations(userTable, ({ many, one }) => ({
-    refreshTokens: many(refreshTokenTable),
+    refreshTokens: many(tokenTable),
     resetCodes: many(resetCodeTable),
     authAccounts: many(authAccountTable),
     twoFactorAuth: one(twoFactorAuthTable),
@@ -86,9 +86,9 @@ export const authAccountRelations = relations(authAccountTable, ({ one }) => ({
     }),
 }));
 
-export const refreshTokenRelations = relations(refreshTokenTable, ({ one }) => ({
+export const refreshTokenRelations = relations(tokenTable, ({ one }) => ({
     user: one(userTable, {
-        fields: [refreshTokenTable.userId],
+        fields: [tokenTable.userId],
         references: [userTable.id],
     }),
 }));

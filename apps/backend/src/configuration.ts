@@ -13,16 +13,22 @@ export default () => ({
         origins: process.env.ORIGINS,
     },
 
-    auth: {
-        cookieAtAge: process.env.COOKIE_AT_AGE,
-        cookieRtAge: process.env.COOKIE_RT_AGE,
-        accessTokenExpiresIn: process.env.ACCESS_TOKEN_EXPIRES_IN,
-        refreshTokenExpiresIn: process.env.REFRESH_TOKEN_EXPIRES_IN,
+    tokens: {
+        access: {
+            age: Number(process.env.AT_AGE),
+        },
+        refresh: {
+            age: Number(process.env.RT_AGE),
+        },
     },
 
-    verification: {
-        verificationCodeAge: process.env.VERIFICATION_CODE_AGE,
-        resetCodeAge: process.env.RESET_CODE_AGE,
+    codes: {
+        verification: {
+            age: process.env.VERIFICATION_CODE_AGE,
+        },
+        reset: {
+            age: process.env.RESET_CODE_AGE,
+        },
     },
 
     email: {
